@@ -1,0 +1,11 @@
+*
+!requirements.txt
+!apparel_mcp/
+!apparel_mcp/**
+!data/
+data/*
+data/raw/
+!data/manufacturers.db
+.venv/
+**/__pycache__/
+**/*.pyc

@@ -1,0 +1,7 @@
+# Runtime (Python 3.11+). mcp 1.x keeps the `mcp.server.fastmcp.FastMCP` API
+# (mcp 2.x renamed it to MCPServer), so the major version is pinned.
+mcp>=1.13,<2
+uvicorn>=0.30
+starlette>=0.40
+# Used by scripts/test_consistency.py (also a transitive dependency of mcp)
+httpx>=0.27

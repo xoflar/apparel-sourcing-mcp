@@ -1,0 +1,27 @@
+# Virtual environments & Python cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Large raw CSV data (keep built SQLite DB)
+data/raw/
+!data/manufacturers.db
+
+# SQLite temporary files
+*.db-wal
+*.db-shm
+*.db-journal
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
