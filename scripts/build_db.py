@@ -423,7 +423,7 @@ ITEM_RULES: List[Tuple[str, re.Pattern]] = [
 ]
 
 MOQ_HINT_RE = re.compile(r"(소량\s*생산|소량\s*제작|소량\s*가능|MOQ\s*[:=]?\s*\d+[^\s,]*)", re.IGNORECASE)
-DEFAULT_MOQ_NOTE = "전화 문의 시 최소수량(MOQ) 확인 필요"
+DEFAULT_MOQ_NOTE = "전화 문의 시 최소 제작 수량(MOQ) 확인 필요"
 
 DESIGN_CAPABLE_RE = re.compile(
     r"디자인|패턴|샘플|기획|ODM|모델리스트|브랜드|프로모션|스튜디오|아뜰리에",

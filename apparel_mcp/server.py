@@ -91,7 +91,7 @@ def diagnose_production_route(
     - Route D (잡화 특화 생산): 가방·모자·파우치·지갑·벨트 등 잡화 품목인 경우
     - Route C (개별 공정 전문 발주): 패턴과 원단을 모두 보유했거나, 나염·자수·재단·철형 등 단일 공정만 의뢰하려는 경우
     - Route B (샘플실 + 소량 봉제 직진행): 수량이 100장 미만이고 패턴 또는 원단 중 하나를 보유한 경우
-    - Route A (프로모션 턴키 추천): 패턴·원단이 모두 없는 등 일괄 진행이 필요한 경우 (50장 미만이면 소량 주의 안내 포함)
+    - Route A (원단부터 제작까지 한 번에 맡기는 방식 (프로모션)): 패턴·원단이 모두 없는 등 일괄 진행이 필요한 경우 (50장 미만이면 소량 주의 안내 포함)
 
     반환 정보에는 추천 경로(route_code, route_name), 요약, 공정 순서, 초보자 주의사항(2~3개),
     search_manufacturers에 바로 사용할 수 있는 추천 검색 조건(recommended_search_params)과
@@ -170,7 +170,7 @@ def get_manufacturer_detail(
         }
     tips = [
         "전화번호가 미등록이면 카카오맵 링크에서 업체 정보·전화번호를 확인하세요.",
-        f"최소수량: {detail['moq_note']}",
+        f"최소 제작 수량(MOQ): {detail['moq_note']}",
     ]
     if detail["designer_available"] == "가능":
         tips.append("디자인/패턴 상담이 가능한 업체로 분류되어 초보자 상담에 유리합니다.")
@@ -222,7 +222,7 @@ def generate_inquiry_package(
 
     업체 선정이 끝나고 실제 문의를 준비할 때 호출하세요.
     반환 정보에는 입력 조건, 복사해 바로 보낼 수 있는 문의 문구(message_draft),
-    통화 시 꼭 확인할 5가지 질문(phone_checklist: 최소수량·샘플·원단 사입·납기·부가세/결제),
+    통화 시 꼭 확인할 5가지 질문(phone_checklist: 최소 제작 수량(MOQ)·샘플·원단 대신 구매(사입 대행)·납기·부가세/결제),
     문의 전 미리 챙길 3가지 준비 자료 안내(prep_guide: 레퍼런스 사진·실측 사이즈·희망 단가)가 포함됩니다.
     """
     return inquiry.build_package(
