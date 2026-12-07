@@ -434,6 +434,11 @@ DESIGN_CAPABLE_RE = re.compile(
 # ---------------------------------------------------------------------------
 # 5. Record Data Model
 # ---------------------------------------------------------------------------
+def extract_base_address(address: str) -> str:
+    """Remove floor/unit/dong/building details starting from the first ',' or '('."""
+    return re.split(r"[,(]", address or "", maxsplit=1)[0].strip()
+
+
 @dataclass
 class ManufacturerRecord:
     name: str
@@ -460,7 +465,8 @@ class ManufacturerRecord:
     def kakao_map_url(self) -> str:
         if self.lat is not None and self.lng is not None:
             return f"https://map.kakao.com/link/map/{quote(self.name, safe='')},{self.lat},{self.lng}"
-        query = f"{self.sigungu} {self.name}".strip()
+        base_address = extract_base_address(self.address)
+        query = base_address or f"{self.sigungu} {self.name}".strip()
         return f"https://map.kakao.com/link/search/{quote(query, safe='')}"
 
 
